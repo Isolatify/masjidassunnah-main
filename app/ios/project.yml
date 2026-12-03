@@ -1,0 +1,68 @@
+name: MasjidAsSunnah
+options:
+  bundleIdPrefix: com.masjidassunnah
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: NO
+
+targets:
+  MasjidAsSunnah:
+    type: application
+    platform: iOS
+    sources:
+      - path: MasjidAsSunnah
+        # Generated from `info:` below — never a build resource (avoids
+        # "multiple commands produce Info.plist").
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.masjidassunnah.app
+        INFOPLIST_FILE: MasjidAsSunnah/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        SWIFT_EMIT_LOC_STRINGS: YES
+        ENABLE_PREVIEWS: YES
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: MasjidAsSunnah/Info.plist
+      properties:
+        CFBundleDisplayName: Masjid As-Sunnah
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleLocalizations:
+          - en
+        # Every tab opens with a green band running behind the status bar, so the
+        # status bar keeps light (white) content app-wide rather than flipping
+        # style screen to screen.
+        UIViewControllerBasedStatusBarAppearance: false
+        # The website's type system — Outfit leads body copy, Inter labels.
+        UIAppFonts:
+          - Outfit-300.ttf
+          - Outfit-400.ttf
+          - Outfit-500.ttf
+          - Outfit-600.ttf
+          - Outfit-700.ttf
+          - Inter-400.ttf
+          - Inter-500.ttf
+          - Inter-600.ttf
+          - Inter-700.ttf
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIStatusBarHidden: false

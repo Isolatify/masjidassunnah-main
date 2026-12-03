@@ -1,0 +1,308 @@
+/* The board: headline + countdown + pills over the white strip, laid out in
+   the fixed 1920×1080 design space (measured off the reference boards,
+   500×281 → ×3.84). The stage background — brand above the strip line,
+   strip white below — is set inline by the component so a window that
+   isn't exactly 16:9 gets bars in the colours the board itself would have
+   drawn, never a black side or a green border. */
+
+.bd-headline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 212px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-board);
+  font-size: 49px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 11.4px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* The prayer name inside the headline — white pulled part-way back toward
+   the colorway (paleOf). */
+.bd-pale {
+  color: var(--bd-pale, #7fb5a4);
+}
+
+/* ── Countdown ──
+   Reference ink ~131 tall centred on y407: the digits are ~20% narrower
+   than Korolev draws them, so each pair is squeezed horizontally at equal
+   height; the colons sit well below the digit height. */
+.bd-countdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 292px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-board);
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.bd-num {
+  padding: 0 4px;
+}
+
+.bd-num > span {
+  display: inline-block;
+  font-size: 190px;
+  letter-spacing: 2px;
+  transform: scaleX(0.78);
+}
+
+.bd-colon {
+  padding: 0 10px;
+  font-size: 120px;
+}
+
+/* ── Unit pills ──
+   Three *equal* white boxes 154×42, 77 apart, centred on y526. */
+.bd-pills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 505px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 77px;
+}
+
+.bd-pill {
+  width: 154px;
+  height: 42px;
+  border-radius: 10px;
+  /* Reference fill is pure white, not a tint of the board. */
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bd-pill > span {
+  display: inline-block;
+  font-family: var(--font-board);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 3px;
+  /* Reference label ink is narrower than Korolev at the same height. */
+  transform: scaleX(0.82);
+  /* Reference label ink — a slate blue, not the board colour. */
+  color: var(--pill-ink);
+}
+
+/* ── The strip ──
+   Scalloped top edge, the clock panel on the left, six prayer columns on
+   the right, the next prayer inverted. */
+.bd-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 288px;
+  background: var(--strip);
+}
+
+.bd-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 384px;
+  height: 100%;
+  background: var(--left-panel);
+}
+
+/* The scallop: white circles sitting exactly on the strip's top edge,
+   tangent to one another, half of each poking into the colour above. */
+.bd-scallop {
+  position: absolute;
+  left: 0;
+  top: -14.6px;
+  width: 100%;
+  height: 14.6px;
+  background-image: radial-gradient(
+    circle at 14.6px 14.6px,
+    var(--strip) 14.4px,
+    rgba(0, 0, 0, 0) 14.6px
+  );
+  background-size: 29.2px 14.6px;
+  background-repeat: repeat-x;
+}
+
+/* Dividers between the prayer columns, each with a small diamond node at
+   the height of the times. */
+.bd-divider {
+  position: absolute;
+  top: 30px;
+  width: 2.5px;
+  height: 223px; /* y30..253 */
+  background: var(--divider);
+  transform: translateX(-1.25px);
+}
+
+.bd-node {
+  position: absolute;
+  top: 113.5px; /* node centre y122 */
+  width: 13px;
+  height: 17px;
+  background: var(--divider);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transform: translateX(-6.5px);
+}
+
+/* ── Clock panel ── */
+.bd-clock {
+  position: absolute;
+  left: 0;
+  top: 47px;
+  width: 384px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bd-clock > span {
+  display: inline-block;
+  font-family: var(--font-board);
+  font-size: 148px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 4px;
+  transform: scaleX(0.785);
+  color: var(--brand);
+}
+
+.bd-date {
+  position: absolute;
+  left: 0;
+  top: 202px;
+  width: 384px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bd-date > span {
+  display: inline-block;
+  font-family: var(--font-board);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 8px;
+  transform: scaleX(0.82);
+  color: var(--bd-muted);
+  white-space: nowrap;
+}
+
+/* ── Prayer columns ── */
+.bd-col {
+  position: absolute;
+  top: 0;
+  width: 256px;
+  height: 288px;
+}
+
+/* The next prayer is inverted — a solid block behind its own column. */
+.bd-next {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  top: 11px;
+  bottom: 6px;
+  border-radius: 20px;
+  background: var(--brand);
+}
+
+.bd-label {
+  position: absolute;
+  left: 0;
+  top: 31px;
+  width: 256px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bd-label > span {
+  display: inline-block;
+  font-family: var(--font-board);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  transform: scaleX(0.82);
+  color: var(--bd-muted);
+}
+
+.bd-time {
+  position: absolute;
+  left: 0;
+  top: 82px;
+  width: 256px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bd-time > span {
+  display: inline-block;
+  font-family: var(--font-board);
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 1px;
+  transform: scaleX(0.85);
+  color: var(--brand);
+}
+
+.bd-iq {
+  position: absolute;
+  left: 48.5px; /* (256 − 159) / 2 */
+  top: 185px;
+  width: 159px;
+  height: 72px;
+  border-radius: 12px;
+  background: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bd-iq > span {
+  font-family: var(--font-board);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+/* Inverted column: label and time go white, the iqamah box flips to the
+   strip colour with brand ink. */
+.bd-col.is-next .bd-label > span,
+.bd-col.is-next .bd-time > span {
+  color: #ffffff;
+}
+
+.bd-col.is-next .bd-iq {
+  background: var(--strip);
+}
+
+.bd-col.is-next .bd-iq > span {
+  color: var(--brand);
+}

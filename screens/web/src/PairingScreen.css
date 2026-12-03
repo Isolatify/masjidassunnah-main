@@ -1,0 +1,171 @@
+/* The pairing screen: the wireframe — logo, a wall-sized PIN, one
+   instruction line and a status footer, on pure white. Positions are the
+   1920×1080 design values measured off `Wireframe - 1 (1).png` (a 1440×1024
+   centre crop of this canvas). */
+
+.pairing-screen {
+  background: #ffffff;
+}
+
+/* ── Logo ──
+   The asset is 500×500 with its ink ~5px shy of every edge, so a 180 box
+   lands the mark itself at ~176 — the reference's measure (design
+   x871.6..1046.6 / y127.6..302.7). */
+.pw-logo {
+  position: absolute;
+  left: 870px;
+  top: 126px;
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+/* ── The PIN ──
+   Reference ink: 1012.5×211.9 starting at y423. Inter 284 w700 paints the
+   wireframe's own "123456" at that box, so there is deliberately no
+   horizontal squeeze: the figures are proportional (a run of 1s is far
+   narrower than a run of 8s) and squashing every code to one fixed measure
+   would distort whichever digits come up.
+
+   With line-height 1, Inter's baseline sits 0.8638em below the box top and
+   the digits' cap top 38.7px below it — so the box starts at 423 − 38.7 ≈
+   384 to put the ink exactly where the wireframe has it (measured: box 387
+   lands the ink top on the reference's y422.9). */
+.pw-pin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 387px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 284px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--pin);
+  font-variant-numeric: proportional-nums;
+  font-feature-settings: "tnum" 0;
+}
+
+.pw-pin--placeholder {
+  color: rgba(3, 104, 57, 0.35);
+}
+
+/* ── Instruction line ──
+   Ring icon 54 across with a 6px stroke, 18px of air, then the sentence;
+   the row's centre sits at y706 like the reference (cap top 692.9,
+   baseline 718.8 — which is what line-height 1 centred in the 54px row
+   gives). The tracking pulls the sentence to the reference's 829px
+   measure. */
+.pw-note {
+  position: absolute;
+  left: 521px;
+  right: 60px;
+  top: 679px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  /* 16 rather than 18: the reference's sentence ink starts at x593, and
+     Inter's 'G' carries a ~2px side bearing the reference doesn't show. */
+  gap: 16px;
+}
+
+.pw-note-icon {
+  position: relative;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border: 6px solid #000000;
+  border-radius: 50%;
+}
+
+.pw-note-icon::before,
+.pw-note-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: currentColor;
+}
+
+/* Children sit inside the 6px ring (the padding box): the dot-and-stem
+   column is 25.3 tall, centred in the 42px inner circle → 8.35px of air
+   above it, matching the reference's drawn ⓘ. */
+/* the dot */
+.pw-note-icon::before {
+  top: 8.35px;
+  width: 7.4px;
+  height: 7.4px;
+  border-radius: 50%;
+}
+
+/* the stem */
+.pw-note-icon::after {
+  top: 17.85px;
+  width: 7.4px;
+  height: 15.8px;
+  border-radius: 1.5px;
+}
+
+.pw-note-icon,
+.pw-note-text {
+  color: #000000;
+}
+
+.pw-note-icon.is-error,
+.pw-note-text.is-error {
+  color: var(--error);
+}
+
+.pw-note-icon.is-error {
+  border-color: var(--error);
+}
+
+.pw-note-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+  /* The reference's line is narrower than Inter at the same cap height —
+     tracking pulls the sentence to its measure (design ink 593..1424). */
+  letter-spacing: -1.7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Footer ──
+   Tap re-polls; long-press opens the dashboard-address dialog, which is
+   also what the offline note points people at. Inter 700 24 with
+   line-height 1 puts the baseline 20.7px below the box top, so bottom 5.5px
+   lands the cap top on the reference's y1053.6. */
+.pw-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5.5px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  font-family: var(--font-ui);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: #000000;
+  cursor: default;
+}
+
+.pw-sep {
+  padding: 0 9px;
+}
+
+.pw-status.is-on {
+  color: var(--pin);
+}
+
+.pw-status.is-off {
+  color: var(--error);
+}

@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/boardscreen.tsx","./src/pairingscreen.tsx","./src/serverdialog.tsx","./src/api.ts","./src/boarddata.ts","./src/device.ts","./src/main.tsx","./src/timings.ts","./src/useviewport.ts","./src/vite-env.d.ts"],"version":"5.9.3"}

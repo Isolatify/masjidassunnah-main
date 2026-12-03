@@ -1,0 +1,251 @@
+/* ── Fonts ────────────────────────────────────────────────────────────────
+   The two families the display uses, shipped locally so a kiosk never waits
+   on a network font. Weight mapping mirrors the reference app's pubspec. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-400.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-500.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-700.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Korolev Condensed";
+  src: url("/fonts/Korolev Light Condensed-DFg1w-id.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Korolev Condensed";
+  src: url("/fonts/Korolev Medium Condensed-BPBupSOY.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Korolev Condensed";
+  src: url("/fonts/Korolev Bold Condensed-CE5wzIHB.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Korolev Condensed";
+  src: url("/fonts/Korolev Heavy Condensed-Bh4ln_4h.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ── Tokens ──────────────────────────────────────────────────────────────
+   Geometry and neutrals measured off the reference boards (500×281 frame,
+   ×3.84 into the 1920×1080 design space); the brand colour comes from the
+   dashboard and is set per screen at runtime. */
+:root {
+  --design-w: 1920;
+  --design-h: 1080;
+  --strip: #f9f9f9;
+  --left-panel: #eeeeee;
+  --divider: #e4e4e4;
+  --brand: #0f4a36;
+  --pin: #036839;
+  --error: #9e0000;
+  --pill-ink: #647785;
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --font-board: "Korolev Condensed", "Arial Narrow", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  /* A kiosk: nothing on this screen is selectable or callout-able, which is
+     also what keeps the footer's long-press from starting a text selection. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ── Screens ─────────────────────────────────────────────────────────────
+   Both screens live as siblings; only the active one (or the one playing
+   its exit) is displayed. Each screen owns its own background edge to edge,
+   so the window never shows a bar of any other colour on a panel that
+   isn't exactly 16:9 — the design canvas floats centred inside it. */
+.screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.screen:not(.screen-enter):not(.screen-exit) {
+  display: none;
+}
+
+.screen-enter {
+  animation: fade-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.screen-exit {
+  animation: fade-out 700ms cubic-bezier(0.4, 0, 0.6, 1) both;
+  pointer-events: none;
+}
+
+/* The zoom half of the pairing → board crossfade: the incoming screen
+   scales in from 1.04 while the outgoing one eases back to 0.97, so the
+   swap reads as one movement rather than a cut. The background does not
+   scale — only the design canvas does. */
+.screen-enter .zoom {
+  animation: zoom-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.screen-exit .zoom {
+  animation: zoom-out 700ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+.zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+}
+
+.canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  transform-origin: center center;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes zoom-out {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.97);
+  }
+}
+
+/* ── Pairing entrance ────────────────────────────────────────────────────
+   One restrained stagger: the logo settles, the PIN rises, the instruction
+   line and footer follow. A screen that is leaving drops straight to its
+   final state so the exit never fights the entrance. */
+.pw-anim {
+  animation: pw-rise 640ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.pw-logo {
+  animation-name: pw-settle;
+  animation-delay: 40ms;
+}
+.pw-pin {
+  animation-delay: 170ms;
+}
+.pw-note {
+  animation-delay: 340ms;
+}
+.pw-footer {
+  animation-delay: 500ms;
+}
+
+@keyframes pw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pw-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.screen-exit .pw-anim {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter,
+  .screen-exit,
+  .screen-enter .zoom,
+  .screen-exit .zoom,
+  .pw-anim {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+}

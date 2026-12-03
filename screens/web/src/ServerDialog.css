@@ -1,0 +1,105 @@
+/* "Dashboard address" — the escape hatch behind a long-press on the
+   pairing footer: point this screen at a different admin server (a dev
+   box, the LAN address of a machine running `npm run dev`). Ported from
+   the reference app's dialog. */
+
+.sd-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: fade-in 180ms ease-out both;
+}
+
+.sd-dialog {
+  width: 560px;
+  max-width: calc(100vw - 48px);
+  background: #ffffff;
+  border-radius: 36px;
+  padding: 40px 44px 32px;
+  font-family: var(--font-ui);
+}
+
+.sd-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+  color: #0b1210;
+}
+
+.sd-sub {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #6b7570;
+}
+
+.sd-input {
+  display: block;
+  width: 100%;
+  margin-top: 26px;
+  padding: 22px 24px;
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background: #f2f5f3;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #0b1210;
+  outline: none;
+}
+
+.sd-input::placeholder {
+  color: #a7b0ab;
+  font-weight: 500;
+}
+
+.sd-input:focus {
+  border-color: var(--focus, rgba(15, 74, 54, 0.5));
+}
+
+.sd-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.sd-button {
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sd-button--ghost {
+  background: transparent;
+  color: #6b7570;
+  padding: 18px 26px;
+  border-radius: 100px;
+}
+
+.sd-button--ghost:hover {
+  background: #f2f5f3;
+}
+
+.sd-button--filled {
+  background: var(--brand-btn, #0f4a36);
+  color: #ffffff;
+  padding: 18px 34px;
+  border-radius: 100px;
+}
+
+.sd-button--filled:hover {
+  filter: brightness(1.08);
+}

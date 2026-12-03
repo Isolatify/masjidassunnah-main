@@ -1,0 +1,50 @@
+# macOS
+.DS_Store
+*.pem
+
+# Local env files
+.env*.local
+
+# ---------------------------------------------------------------------------
+# iOS — Xcode
+# ---------------------------------------------------------------------------
+ios/build/
+ios/DerivedData/
+ios/*.xcodeproj/xcuserdata/
+ios/*.xcodeproj/project.xcworkspace/xcuserdata/
+ios/*.xcworkspace/xcuserdata/
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+!default.perspectivev3
+*.xccheckout
+*.xcscmblueprint
+profile
+timeline.xctimeline
+playground.xcworkspace
+
+# ---------------------------------------------------------------------------
+# Android — Gradle / Kotlin
+# ---------------------------------------------------------------------------
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+android/*.apk
+android/*.aab
+android/*.keystore
+android/*.jks
+android/*.p12
+android/*.key
+android/*.mobileprovision
+.kotlin/
